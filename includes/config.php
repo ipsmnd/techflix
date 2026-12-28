@@ -11,11 +11,20 @@ $database = getenv('DB_NAME') ?: getenv('MYSQLDATABASE') ?: 'ott_platform';
 $port = (int) (getenv('DB_PORT') ?: getenv('MYSQLPORT') ?: 3306);
 
 // Create connection
-$conn = new mysqli($host, $username, $password, $database, $port);
-
-// Check connection
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
+try {
+    $conn = new mysqli($host, $username, $password, $database, $port);
+} catch (mysqli_sql_exception $e) {
+    error_log("Database connection failed: " . $e->getMessage());
+    http_response_code(500);
+    echo "<h2>Cannot connect to the database</h2><ul>";
+    // Shows only whether each setting exists, never its value
+    foreach (['HOST', 'PORT', 'USER', 'PASSWORD', 'NAME'] as $key) {
+        $alt = 'MYSQL' . ($key === 'NAME' ? 'DATABASE' : $key);
+        $found = getenv("DB_$key") ?: getenv($alt);
+        echo "<li>DB_$key: " . ($found ? "set" : "NOT SET") . "</li>";
+    }
+    echo "</ul><p>Add the missing variables to the app service, then redeploy.</p>";
+    exit;
 }
 
 // Set charset to utf8
