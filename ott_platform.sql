@@ -84,8 +84,7 @@ INSERT INTO `categories` (`id`, `name`, `description`) VALUES
 --
 -- Table structure for table `content`
 --
--- Create a new table with the same structure but without foreign key constraints
-CREATE TABLE `content_new` (
+CREATE TABLE `content` (
   `id` int(11) NOT NULL,
   `title` varchar(255) NOT NULL,
   `description` text DEFAULT NULL,
@@ -104,8 +103,8 @@ CREATE TABLE `content_new` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Insert all the data from the old table
-INSERT INTO `content_new` (`id`, `title`, `description`, `type`, `category_id`, `release_year`, `duration`, `rating`, `poster_image`, `thumbnail`, `trailer_url`, `content_url`, `status`, `featured`, `tags`, `created_at`) VALUES
+-- Data for table `content`
+INSERT INTO `content` (`id`, `title`, `description`, `type`, `category_id`, `release_year`, `duration`, `rating`, `poster_image`, `thumbnail`, `trailer_url`, `content_url`, `status`, `featured`, `tags`, `created_at`) VALUES
 (36, 'Saiyaara', 'When a talented musician and a passionate writer fall for each other, burgeoning success and a devastating medical diagnosis threaten to pull them apart.', 'movie', NULL, '2025', '125', 7.6, NULL, '../assets/uploads/thumbnails/thumbnail_1761951980_690540eca15a5.png', NULL, NULL, 'published', 0, NULL, '2025-10-31 23:06:20'),
 (37, 'Laila Majnu', 'Two lovers are forced apart because of their family rivalry. Years later, their intense feelings start to consume them in unexpected ways.', 'movie', NULL, '2025', '120', 7.5, NULL, '../assets/uploads/thumbnails/thumbnail_1761952049_690541315e26e.png', NULL, NULL, 'published', 0, NULL, '2025-10-31 23:07:29'),
 (38, 'Hi Papa (Hindi)', 'A 6-year-old with cystic fibrosis recruits the help of an enigmatic new friend to convince her single dad to tell her about her mother.', 'movie', NULL, '2024', '121', 8.5, NULL, '../assets/uploads/thumbnails/thumbnail_1761952119_69054177210d1.png', NULL, NULL, 'published', 0, NULL, '2025-10-31 23:08:39'),
@@ -145,63 +144,20 @@ INSERT INTO `content_new` (`id`, `title`, `description`, `type`, `category_id`, 
 (73, 'The Adam Project', 'After accidentally crash-landing in 2022, time-traveling fighter pilot Adam Reed teams up with his 12-year-old self on a mission to save the future.', 'tv_show', NULL, '2022', '141', 8.8, NULL, '../assets/uploads/thumbnails/thumbnail_1761957073_690554d156876.png', NULL, NULL, 'published', 0, NULL, '2025-11-01 00:31:13'),
 (74, 'Atlas', 'A brilliant counterterrorism analyst with a deep distrust of AI discovers it might be her only hope when a mission to capture a renegade robot goes awry.', 'tv_show', NULL, '2024', '140', 8.7, NULL, '../assets/uploads/thumbnails/thumbnail_1761957242_6905557ad5332.png', NULL, NULL, 'published', 0, NULL, '2025-11-01 00:34:02');
 
--- Set up primary key and auto increment
-ALTER TABLE `content_new`
-  ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `id` (`id`);
 
-ALTER TABLE `content_new`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=76;
+-- Categories, video URLs and featured flags
+UPDATE `content` SET `category_id`=4, `content_url`='https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4', `featured`=1 WHERE `id`=36;
+UPDATE `content` SET `category_id`=4, `content_url`='https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4', `featured`=0 WHERE `id`=37;
+UPDATE `content` SET `category_id`=2, `content_url`='https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4', `featured`=0 WHERE `id`=38;
+UPDATE `content` SET `category_id`=8, `content_url`='https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4', `featured`=0 WHERE `id`=39;
+UPDATE `content` SET `category_id`=1, `content_url`='https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4', `featured`=1 WHERE `id`=40;
+UPDATE `content` SET `category_id`=1, `content_url`='https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4', `featured`=0 WHERE `id`=41;
+UPDATE `content` SET `category_id`=4, `content_url`='https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4', `featured`=0 WHERE `id`=42;
+UPDATE `content` SET `category_id`=1, `content_url`='https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4', `featured`=0 WHERE `id`=43;
+UPDATE `content` SET `category_id`=5, `content_url`='https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4', `featured`=1 WHERE `id`=44;
+UPDATE `content` SET `category_id`=1, `content_url`='https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4', `featured`=1 WHERE `id`=45;
+
 -- --------------------------------------------------------
-
-
---
--- Table structure for table `content_with_videos`
---
-
-
--- Create a new table with video URLs pre-populated
-CREATE TABLE `content_with_videos` (
-  `id` int(11) NOT NULL,
-  `title` varchar(255) NOT NULL,
-  `description` text DEFAULT NULL,
-  `type` enum('movie','tv_show','kids') NOT NULL,
-  `category_id` int(11) DEFAULT 1,
-  `release_year` year(4) DEFAULT NULL,
-  `duration` varchar(20) DEFAULT NULL,
-  `rating` decimal(3,1) DEFAULT NULL,
-  `poster_image` varchar(255) DEFAULT NULL,
-  `thumbnail` varchar(255) DEFAULT NULL,
-  `trailer_url` varchar(255) DEFAULT NULL,
-  `content_url` varchar(255) DEFAULT NULL,
-  `status` enum('draft','published','archived') DEFAULT 'published',
-  `featured` tinyint(1) DEFAULT 0,
-  `tags` text DEFAULT NULL,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
--- Insert data with working video URLs
-INSERT INTO `content_with_videos` (`id`, `title`, `description`, `type`, `category_id`, `release_year`, `duration`, `rating`, `thumbnail`, `content_url`, `featured`) VALUES
-(36, 'Saiyaara', 'When a talented musician and a passionate writer fall for each other, burgeoning success and a devastating medical diagnosis threaten to pull them apart.', 'movie', 4, '2025', '125', 7.6, '../assets/uploads/thumbnails/thumbnail_1761951980_690540eca15a5.png', 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4', 1),
-(37, 'Laila Majnu', 'Two lovers are forced apart because of their family rivalry. Years later, their intense feelings start to consume them in unexpected ways.', 'movie', 4, '2025', '120', 7.5, '../assets/uploads/thumbnails/thumbnail_1761952049_690541315e26e.png', 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4', 0),
-(38, 'Hi Papa (Hindi)', 'A 6-year-old with cystic fibrosis recruits the help of an enigmatic new friend to convince her single dad to tell her about her mother.', 'movie', 2, '2024', '121', 8.5, '../assets/uploads/thumbnails/thumbnail_1761952119_69054177210d1.png', 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4', 0),
-(39, 'Mahavatar Narsimha', 'Believing himself to be invincible, a demon vows revenge on Lord Vishnu for his brother''s death, but his devout son stands in the way.', 'movie', 8, '2024', '155', 5.5, '../assets/uploads/thumbnails/thumbnail_1761952176_690541b044af2.png', 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4', 0),
-(40, 'RRR (Hindi)', 'A fearless warrior on a perilous mission comes face to face with a steely cop serving British forces in this epic saga set in pre-independent India.', 'movie', 1, '2024', '120', 9.1, '../assets/uploads/thumbnails/thumbnail_1761952231_690541e778440.png', 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4', 1),
-(41, 'Jawan', 'A prison warden recruits inmates to commit outrageous crimes that shed light on corruption and injustice — and that lead him to an unexpected reunion.', 'movie', 1, '2023', '120', 7.5, '../assets/uploads/thumbnails/thumbnail_1761952279_6905421741980.png', 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4', 0),
-(42, 'Radhe Shyam (Hindi)', 'Convinced he isn''t destined for love, a renowned palmist must question everything he believes when he falls for a doctor with an uncertain future.', 'movie', 4, '2022', '122', 6.5, '../assets/uploads/thumbnails/thumbnail_1761952404_69054294bdac6.png', 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4', 0),
-(43, 'OG', 'Trained to fight in Japan, a man''s peaceful life in exile abruptly ends when trouble pulls him back to Mumbai to help those he swore to protect.', 'movie', 1, '2025', '155', 7.5, '../assets/uploads/thumbnails/thumbnail_1761952527_6905430facbe7.png', 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4', 0),
-(44, 'Animal', 'The fate of a violently contested kingdom hangs on the fraught bond between two friends-turned-foes in this saga of power, bloodshed and betrayal.', 'movie', 5, '2023', '110', 7.7, '../assets/uploads/thumbnails/thumbnail_1761952570_6905433adc09c.png', 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4', 1),
-(45, 'Pushpa 2', 'As his smuggling empire grows, a brazen Pushpa longs for power and respect on his vengeful journey, while facing old rivals and new.', 'movie', 1, '2025', '140', 8.5, '../assets/uploads/thumbnails/thumbnail_1761952612_69054364ea09c.png', 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4', 1);
-
--- Add primary key
-ALTER TABLE `content_with_videos`
-  ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `id` (`id`);
-
-ALTER TABLE `content_with_videos`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
-
-
 
 --
 -- Table structure for table `episodes`
@@ -300,6 +256,7 @@ CREATE TABLE `subscription_plans` (
   `description` text DEFAULT NULL,
   `price` decimal(10,2) NOT NULL,
   `duration_days` int(11) NOT NULL,
+  `features` text DEFAULT NULL,
   `max_screens` int(11) DEFAULT 1,
   `video_quality` enum('SD','HD','4K') DEFAULT 'SD',
   `ad_free` tinyint(1) DEFAULT 0,
@@ -450,7 +407,8 @@ ALTER TABLE `categories`
 -- Indexes for table `content`
 --
 ALTER TABLE `content`
-  ADD UNIQUE KEY `id` (`id`);
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `category_id` (`category_id`);
 
 --
 -- Indexes for table `episodes`

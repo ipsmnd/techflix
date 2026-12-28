@@ -46,7 +46,7 @@ switch ($sort_by) {
 // ── Count query ──────────────────────────────────────────────────────────────
 $total_items = 0;
 $count_query = "SELECT COUNT(*) as total
-                FROM content_new c
+                FROM content c
                 LEFT JOIN categories cat ON c.category_id = cat.id
                 $where_clause";
 $count_stmt = $conn->prepare($count_query);
@@ -78,7 +78,7 @@ $content_params[] = $items_per_page;
 $content_params[] = $offset;
 
 $content_query = "SELECT c.*, cat.name as category_name
-                  FROM content_new c
+                  FROM content c
                   LEFT JOIN categories cat ON c.category_id = cat.id
                   $where_clause
                   $sort_clause

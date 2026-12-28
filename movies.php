@@ -34,7 +34,7 @@ if (!function_exists('getCorrectImagePath')) {
 // Get movies
 $movies_result = safe_query($conn,
     "SELECT c.*, cat.name as category_name
-     FROM content_new c
+     FROM content c
      LEFT JOIN categories cat ON c.category_id = cat.id
      WHERE c.type = 'movie'
      ORDER BY c.rating DESC, c.created_at DESC
@@ -44,7 +44,7 @@ $movies_result = safe_query($conn,
 // Get featured movies (rating >= 8.0)
 $featured_movies_result = safe_query($conn,
     "SELECT c.*, cat.name as category_name
-     FROM content_new c
+     FROM content c
      LEFT JOIN categories cat ON c.category_id = cat.id
      WHERE c.type = 'movie' AND c.rating >= 8.0
      ORDER BY c.rating DESC
@@ -54,7 +54,7 @@ $featured_movies_result = safe_query($conn,
 // Get new movies
 $new_movies_result = safe_query($conn,
     "SELECT c.*, cat.name as category_name
-     FROM content_new c
+     FROM content c
      LEFT JOIN categories cat ON c.category_id = cat.id
      WHERE c.type = 'movie'
      ORDER BY c.created_at DESC
@@ -64,7 +64,7 @@ $new_movies_result = safe_query($conn,
 // Get action movies
 $action_movies_result = safe_query($conn,
     "SELECT c.*, cat.name as category_name
-     FROM content_new c
+     FROM content c
      LEFT JOIN categories cat ON c.category_id = cat.id
      WHERE c.type = 'movie' AND cat.name = 'Action'
      ORDER BY c.rating DESC

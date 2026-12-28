@@ -37,7 +37,7 @@ function formatDuration($minutes) {
 // Hero slides: top-rated published content
 $hero_content = [];
 $heroResult = $conn->query(
-    "SELECT c.*, cat.name AS category_name FROM content_new c
+    "SELECT c.*, cat.name AS category_name FROM content c
      LEFT JOIN categories cat ON c.category_id = cat.id
      WHERE c.status = 'published'
      ORDER BY c.rating DESC LIMIT 4"
@@ -51,7 +51,7 @@ if ($heroResult) {
 // Trending: a random sample of published content (mirrors home.php's trending query)
 $trending_content = [];
 $trendingResult = $conn->query(
-    "SELECT c.*, cat.name AS category_name FROM content_new c
+    "SELECT c.*, cat.name AS category_name FROM content c
      LEFT JOIN categories cat ON c.category_id = cat.id
      WHERE c.status = 'published'
      ORDER BY RAND() LIMIT 12"

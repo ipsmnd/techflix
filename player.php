@@ -16,7 +16,7 @@ if (!$conn) {
 
 // Use prepared statement for security
 $content_query = "SELECT c.*, cat.name as category_name
-                  FROM content_new c
+                  FROM content c
                   LEFT JOIN categories cat ON c.category_id = cat.id
                   WHERE c.id = ?";
                   
@@ -39,7 +39,7 @@ if (!$content) {
             <p>Available content IDs: ";
     
     // Show available content IDs
-    $available_query = $conn->query("SELECT id, title FROM content_new ORDER BY id LIMIT 10");
+    $available_query = $conn->query("SELECT id, title FROM content ORDER BY id LIMIT 10");
     $available_ids = [];
     while ($available_query && $row = $available_query->fetch_assoc()) {
         $available_ids[] = "<a href='player.php?id={$row['id']}'>{$row['id']} - {$row['title']}</a>";

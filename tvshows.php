@@ -41,7 +41,7 @@ function getCorrectImagePath($content)
 
 // Get TV shows
 $tv_shows_query = "SELECT c.*, cat.name as category_name 
-                   FROM content_new c
+                   FROM content c
                    LEFT JOIN categories cat ON c.category_id = cat.id 
                    WHERE c.type = 'tv_show' 
                    ORDER BY c.rating DESC, c.created_at DESC 
@@ -50,7 +50,7 @@ $tv_shows_result = $conn->query($tv_shows_query);
 
 // Get featured TV shows
 $featured_tv_query = "SELECT c.*, cat.name as category_name 
-                      FROM content_new c
+                      FROM content c
                       LEFT JOIN categories cat ON c.category_id = cat.id 
                       WHERE c.type = 'tv_show' AND c.rating >= 8.5 
                       ORDER BY c.rating DESC 
@@ -60,7 +60,7 @@ $featured_tv_result = $conn->query($featured_tv_query);
 // Get TV show seasons
 $seasons_query = "SELECT s.*, c.title as show_title
                   FROM seasons s
-                  JOIN content_new c ON s.content_id = c.id
+                  JOIN content c ON s.content_id = c.id
                   WHERE c.type = 'tv_show'
                   ORDER BY s.season_number
                   LIMIT 5";
@@ -71,7 +71,7 @@ $banners_result = null;
 $banners_error = null;
 // Get featured TV show with video
 $banner_tv_query = "SELECT c.*, cat.name as category_name 
-                   FROM content_new c
+                   FROM content c
                    LEFT JOIN categories cat ON c.category_id = cat.id 
                    WHERE c.type = 'tv_show' 
                    ORDER BY c.rating DESC, c.created_at DESC 
