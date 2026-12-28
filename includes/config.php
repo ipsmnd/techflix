@@ -4,11 +4,11 @@ error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
 // Database configuration
-$host = "localhost";
-$username = "root";
-$password = "";
-$database = "ott_platform";
-$port = 3306;
+$host = getenv('DB_HOST') ?: getenv('MYSQLHOST') ?: 'localhost';
+$username = getenv('DB_USER') ?: getenv('MYSQLUSER') ?: 'root';
+$password = getenv('DB_PASSWORD') ?: getenv('MYSQLPASSWORD') ?: '';
+$database = getenv('DB_NAME') ?: getenv('MYSQLDATABASE') ?: 'ott_platform';
+$port = (int) (getenv('DB_PORT') ?: getenv('MYSQLPORT') ?: 3306);
 
 // Create connection
 $conn = new mysqli($host, $username, $password, $database, $port);
