@@ -16,12 +16,12 @@ try {
     
 } catch (Exception $e) {
     // If header.php doesn't exist, create basic database connection
-    $servername = "localhost";
-    $username = "root";
-    $password = "";
-    $dbname = "techflix";
+    $servername = getenv('DB_HOST') ?: getenv('MYSQLHOST') ?: 'localhost';
+    $username = getenv('DB_USER') ?: getenv('MYSQLUSER') ?: 'root';
+    $password = getenv('DB_PASSWORD') ?: getenv('MYSQLPASSWORD') ?: '';
+    $dbname = getenv('DB_NAME') ?: getenv('MYSQLDATABASE') ?: 'ott_platform';
     
-    $conn = new mysqli($servername, $username, $password, $dbname);
+    $conn = new mysqli($servername, $username, $password, $dbname, (int) (getenv('DB_PORT') ?: getenv('MYSQLPORT') ?: 3306));
     
     if ($conn->connect_error) {
         die("Database connection failed: " . $conn->connect_error);
